@@ -16,7 +16,7 @@ export const profile = {
     "I hold a PhD in Economics from the University of Auckland Business School."
   ],
   interests: [
-    "Applied Economics",
+    "Research Interests",
     "Climate Adaptation",
     "Farm Innovation",
     "Green Transition",
@@ -68,7 +68,6 @@ export function renderBio() {
         </section>
       </div>
       <aside class="interest-list" aria-labelledby="research-interests-title">
-        <h2 id="research-interests-title" class="section-title interest-title">Research Interests</h2>
         <div class="interest-orbit" role="group" aria-label="Research interests: ${escapeHtml(researchInterests.join(", "))}">
           <strong class="interest-core">${escapeHtml(coreInterest || "Research Interests")}</strong>
           <div class="keyword-stack">
