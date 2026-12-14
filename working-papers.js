@@ -3,7 +3,7 @@ import { renderEntry, renderImage } from "./ui.js";
 // Add entries as { title, authors, year, description, link, abstract }.
 export const workingPapers = [
   {
-    title: "Agri-Smart apps, farm returns and unequal gains: Evidence on digital transformation among Indian smallholders",
+    title: "Agri-Smart apps, farm returns and unequal gains: Evidence on digital transformation among smallholders",
     authors: "with Dayakar Peddi, Kirtti Ranjan Paltasingh, and Dukhabandhu Sahoo",
     year: "R&R",
     // description: "Revise and resubmit",
