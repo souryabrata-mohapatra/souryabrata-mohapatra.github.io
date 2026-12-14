@@ -3,28 +3,28 @@ import { renderEntry, renderImage } from "./ui.js";
 // Add entries as { title, authors, year, description, link, abstract }.
 export const workingPapers = [
   {
-    title: "Does digitalisation pay Indian farmers? Evidence from the nationally representative survey",
+    title: "Agri-Smart apps, farm returns and unequal gains: Evidence on digital transformation among Indian smallholders",
     authors: "with Dayakar Peddi, Kirtti Ranjan Paltasingh, and Dukhabandhu Sahoo",
-    year: "2024",
+    year: "R&R",
     // description: "Revise and resubmit",
     publication: "Journal of Rural Studies",
-    link: "https://1drv.ms/b/c/f25dcd48334b323a/IQBb9ow0Wh3hRKfnPksUAvsrAZnrX3Hb-fwbrj262gVKBXU?e=VruuGP"
+    link: "TBC"
   },
   {
     title: "Globalisation and women’s empowerment: Uneven pathways across countries, income groups, and regional economic blocs",
     authors: "with Surbhi Mishra and Dukhabandhu Sahoo",
-    year: "2024",
+    year: "R&R",
     // description: "Draft",
     publication: "Review of Development Economics",
-    link: "https://1drv.ms/b/c/f25dcd48334b323a/IQAG5RYN3uRSRIpPvKn5xPMVAWx1eC5EUM2J-uwVaH1qMaM?e=fSixLA"
+    link: "TBC"
   },
   {
     title: "How do agricultural development and institutions shape GHG emissions? A STIRPAT–EKC analysis",
     authors: "with Snehaprava Sahoo, Devi Prasad Dash, and Kaliappa Kalirajan",
-    year: "2023",
+    year: "R&R",
     // description: "Draft",
     publication: "Empirical Economics",
-    link: "https://1drv.ms/b/c/f25dcd48334b323a/IQBV91P4p2CDQruld5TzMpykAWkowVAaO-NTXWgwzs14D2s?e=oP28HL"
+    link: "TBC"
   }
 ];
 
