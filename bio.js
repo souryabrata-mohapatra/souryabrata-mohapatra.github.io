@@ -34,6 +34,7 @@ export const profile = {
     { label: "Google Scholar", icon: "scholar.webp", href: "https://scholar.google.com/citations?user=TKbYqt0AAAAJ&hl=en" },
     { label: "LinkedIn", icon: "linkedin.webp", href: "https://www.linkedin.com/in/souryabrata" },
     { label: "ORCID", icon: "iD.webp", href: "https://orcid.org/0000-0002-3627-8739" },
+    { label: "GitHub", icon: "github.webp", href: "https://github.com/souryabrata-mohapatra" }
   ],
 
 };
