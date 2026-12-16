@@ -10,7 +10,7 @@ export const profile = {
   image: "sourya.webp",
   heading: "Hello and welcome!",
   paragraphs: [
-    "I am an empirical economist at IIT Jodhpur, working on environmental and development questions. " +
+    "I am an applied economist at IIT Jodhpur, working on environmental and development questions. " +
     "My research asks how emerging economies can adapt to climate change, whether through smart farming or a shift to clean energy and circular systems. " +
     "I also study how the costs of structural change are distributed, with a focus on distress migration, gender gaps and household welfare. " +
     "I hold a PhD in Economics from the University of Auckland Business School."
