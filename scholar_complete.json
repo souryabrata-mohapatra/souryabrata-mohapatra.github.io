@@ -37,8 +37,8 @@
     "table": [
       {
         "citations": {
-          "all": 249,
-          "since_2021": 247
+          "all": 250,
+          "since_2021": 248
         }
       },
       {
@@ -65,11 +65,11 @@
       },
       {
         "year": 2025,
-        "citations": 70
+        "citations": 67
       },
       {
         "year": 2026,
-        "citations": 145
+        "citations": 149
       }
     ]
   },
