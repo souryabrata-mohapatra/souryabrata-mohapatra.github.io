@@ -29,7 +29,7 @@ export const profile = {
     "Nov 2026: Session Chaired at ICMGS2026, BITS Pilani Dubai", 
     "Oct 2026: Media Feature in Telangana Today. Invited Presentation at 34thAERA, PondiUni",
     "Sep 2026: CPCB Nominated Delegate at WCEF2026, Finnish Innovation Fund Sitra",
-    "Aug 2026: Invited Presentation at 4thICEE, Penn State USA)"
+    "Aug 2026: Invited Presentation at 4thICEE, Penn State USA"
   ],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
