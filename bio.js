@@ -24,10 +24,13 @@ export const profile = {
     "Gender Inclusion",
     "Wellbeing Evaluation"
     ],
-  news: ["News 1", 
-    "News 2", 
-    "News 3", 
-    "News 4"],
+  news: ["Jun 2027 (upcoming): Invited Presentation at 8thCESUST2027, HUA Greece", 
+    "Dec 2026: Invited Talk at CURAJ. Invited Presentation at IGC2026, IIT Madras. Media feature in First India",
+    "Nov 2026: Session Chaired at ICMGS2026, BITS Pilani Dubai", 
+    "Oct 2026: Media Feature in Telangana Today. Invited Presentation at 34thAERA, PondiUni",
+    "Sep 2026: CPCB Nominated Delegate at WCEF2026, Finnish Innovation Fund Sitra",
+    "Aug 2026: Invited Presentation at 4thICEE, Penn State USA)"
+  ],
   links: [
     { label: "Email", icon: "mail.webp", href: "mailto:smohapatra@iitj.ac.in" },
     { label: "CV", icon: "cv.webp", href: "https://drive.google.com/file/d/1U140KvmDrV1PHdIoye6PJWZWILVVoAxL/view?usp=sharing" },
