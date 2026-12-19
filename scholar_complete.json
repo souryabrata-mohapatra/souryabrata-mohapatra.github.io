@@ -37,8 +37,8 @@
     "table": [
       {
         "citations": {
-          "all": 250,
-          "since_2021": 248
+          "all": 253,
+          "since_2021": 251
         }
       },
       {
@@ -69,7 +69,7 @@
       },
       {
         "year": 2026,
-        "citations": 149
+        "citations": 152
       }
     ]
   },
@@ -168,7 +168,10 @@
       "authors": "A Paul, D Sahoo, A Mitra, S Mohapatra",
       "publication": "Sustainable Development, 2026",
       "cited_by": {
-        "value": null
+        "value": 1,
+        "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6983454405104653109",
+        "serpapi_link": "https://serpapi.com/search.json?cites=6983454405104653109&engine=google_scholar&hl=en",
+        "cites_id": "6983454405104653109"
       },
       "year": "2026"
     },
@@ -207,7 +210,7 @@
       "authors": "A Mitra, S Mohapatra, S Mondal, SB Chaudhury, S Pohit",
       "publication": "Margin: The Journal of Applied Economic Research 20 (1), 7-63, 2026",
       "cited_by": {
-        "value": 2,
+        "value": 3,
         "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6769284419732307418",
         "serpapi_link": "https://serpapi.com/search.json?cites=6769284419732307418&engine=google_scholar&hl=en",
         "cites_id": "6769284419732307418"
