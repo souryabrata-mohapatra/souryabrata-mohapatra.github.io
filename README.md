@@ -41,3 +41,23 @@ The website is configured for search indexing through
 [robots.txt](./robots.txt) and [sitemap.xml](./sitemap.xml). Submit the sitemap
 URL in [Google Search Console](https://search.google.com/search-console) after
 the website URL has changed.
+
+## Updating the SCImago journal catalog
+
+The scholarly feed first checks the citation-ID ratings in `journal-ratings.js`.
+For publications without a mapped rating, it uses the normalized journal names in `scimago-journals.json`.
+
+To refresh the catalog with a newer SCImago CSV:
+
+1. Save the semicolon-delimited CSV in the repository root with its year in the
+   filename (for example, `scimagojr 2025.csv`).
+2. Run the converter (Python standard library only):
+
+   ```sh
+   python scripts/build_scimago_catalog.py "scimagojr 2025.csv"
+   ```
+
+   The command writes `scimago-journals.json`. The converter keeps journal rows
+   with Q1–Q4 ratings, normalizes titles the same way as the website, and marks
+   conflicting normalized names as ambiguous so they are not displayed. The
+   CSV is only needed to regenerate the JSON; the website uses the JSON file.

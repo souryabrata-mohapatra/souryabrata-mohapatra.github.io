@@ -4,6 +4,8 @@ import { journalRatings } from "./journal-ratings.js";
 let scholarData = null;
 let visibleCount = 0;
 let moveDirection = 1;
+let scimagoJournalCatalog = null;
+let scimagoJournalCatalogPromise = null;
 let autoPlayTimer = null;
 let transitionTimer = null;
 let isAnimating = false;
@@ -24,6 +26,24 @@ export function initializeResearchFeed(data) {
   scholarData = data;
   initializeCarousel();
   renderCarousel();
+
+  if (getSortedArticles().some((article) => !journalRatings[article.citation_id])) {
+    loadScimagoJournalCatalog()
+      .then(() => {
+        const hasNewRatings = getSortedArticles().some((article) =>
+          !journalRatings[article.citation_id] && findScimagoQuartile(article.publication)
+        );
+        if (hasNewRatings) renderCarousel();
+      })
+      .catch((error) => {
+        console.error("Unable to load the SCImago journal catalog.", error);
+        const notice = document.createElement("p");
+        notice.className = "empty-state";
+        notice.setAttribute("role", "status");
+        notice.textContent = "Some journal ratings could not be loaded.";
+        document.getElementById("research-feed").append(notice);
+      });
+  }
 }
 
 function initializeCarousel() {
@@ -251,9 +271,7 @@ function renderCarousel() {
 }
 
 function createCardMarkup(article) {
-  const journalRating = article?.citation_id
-    ? journalRatings[article.citation_id]
-    : "";
+  const journalRating = getJournalRating(article);
 
   return `
     <article class="research-card carousel-card">
@@ -275,6 +293,69 @@ function createCardMarkup(article) {
       </div>
     </article>
   `;
+}
+
+function getJournalRating(article) {
+  const mappedRating = article?.citation_id
+    ? journalRatings[article.citation_id]
+    : "";
+  if (mappedRating) return mappedRating;
+  return findScimagoQuartile(article?.publication);
+}
+
+function normalizeJournalName(value) {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function findScimagoQuartile(publication) {
+  if (typeof publication !== "string" || !scimagoJournalCatalog) return "";
+
+  const normalizedPublication = normalizeJournalName(publication);
+  for (const title of scimagoJournalCatalog.titles) {
+    if (
+      normalizedPublication === title ||
+      normalizedPublication.startsWith(`${title} `)
+    ) {
+      const quartile = scimagoJournalCatalog.quartiles[title];
+      return typeof quartile === "string" && /^Q[1-4]$/.test(quartile)
+        ? quartile
+        : "";
+    }
+  }
+  return "";
+}
+
+function loadScimagoJournalCatalog() {
+  if (!scimagoJournalCatalogPromise) {
+    scimagoJournalCatalogPromise = fetch("scimago-journals.json")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`SCImago catalog request failed (${response.status})`);
+        }
+        return response.json();
+      })
+      .then((catalog) => {
+        if (
+          !catalog ||
+          typeof catalog.quartiles !== "object" ||
+          !catalog.quartiles ||
+          Array.isArray(catalog.quartiles)
+        ) {
+          throw new Error("Invalid SCImago journal catalog");
+        }
+        scimagoJournalCatalog = {
+          quartiles: catalog.quartiles,
+          titles: Object.keys(catalog.quartiles).sort((a, b) => b.length - a.length),
+        };
+      });
+  }
+  return scimagoJournalCatalogPromise;
 }
 
 function getCardStep() {
