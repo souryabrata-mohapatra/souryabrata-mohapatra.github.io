@@ -25,7 +25,7 @@ export const profile = {
     "Wellbeing Evaluation"
     ],
   news: ["Jun 2027 (upcoming): Invited Presentation at 8thCESUST2027, HUA Greece", 
-    "Dec 2026: Invited Talk at CURAJ. Invited Presentation at IGC2026, IIT Madras. Media feature in First India",
+    "Dec 2026: Invited Talk at JNU. Invited Talk at CURAJ. Invited Presentation at IGC2026, IIT Madras. Media feature in First India",
     "Nov 2026: Session Chaired at ICMGS2026, BITS Pilani Dubai", 
     "Oct 2026: Media Feature in Telangana Today. Invited Presentation at 34thAERA, PondiUni",
     "Sep 2026: CPCB Nominated Delegate at WCEF2026, Finnish Innovation Fund Sitra",
