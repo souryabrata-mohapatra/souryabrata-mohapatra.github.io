@@ -1,6 +1,7 @@
 // One-time journal quality snapshot for the top ten Scholar feed articles.
 // type Scimago after the journal name in Google Scholar to get the Scimago Journal Rank (SJR) and quartile (Q1, Q2, Q3, Q4) for the journal.
 export const journalRatings = {
+  "TKbYqt0AAAAJ:pyW8ca7W8N0C": "Q1",
   "TKbYqt0AAAAJ:pqnbT2bcN3wC": "Q2",
   "TKbYqt0AAAAJ:a0OBvERweLwC": "Q1",
   "TKbYqt0AAAAJ:yD5IFk8b50cC": "Q3",
