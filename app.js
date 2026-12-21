@@ -3,7 +3,7 @@ import { journalRatings } from "./journal-ratings.js";
 
 let scholarData = null;
 let visibleCount = 0;
-let currentIndex = 0;
+let moveDirection = 1;
 let autoPlayTimer = null;
 let transitionTimer = null;
 let isAnimating = false;
@@ -241,14 +241,8 @@ function renderCarousel() {
     return;
   }
 
-  const cloneCount = Math.min(visibleCount, articles.length);
-  const leadingClones = articles.slice(-cloneCount);
-  const trailingClones = articles.slice(0, cloneCount);
-  const renderedArticles = [...leadingClones, ...articles, ...trailingClones];
-
   track.style.setProperty("--visible-items", visibleCount);
-  track.innerHTML = renderedArticles.map(createCardMarkup).join("");
-  currentIndex = cloneCount;
+  track.innerHTML = articles.map(createCardMarkup).join("");
 
   requestAnimationFrame(() => {
     updateCarouselPosition(false);
@@ -293,10 +287,10 @@ function getCardStep() {
   return card.getBoundingClientRect().width + gap;
 }
 
-function updateCarouselPosition(smooth = true) {
+function updateCarouselPosition(smooth = true, offset = 0) {
   const track = document.getElementById("carouselTrack");
-  track.style.transition = smooth ? "transform 0.5s ease" : "none";
-  track.style.transform = `translateX(-${currentIndex * getCardStep()}px)`;
+  track.classList.toggle("is-resetting", !smooth);
+  track.style.transform = `translateX(-${offset}px)`;
 }
 
 function moveCarousel(direction, userInitiated = false) {
@@ -318,9 +312,17 @@ function moveCarousel(direction, userInitiated = false) {
   }
 
   pauseAutoPlay();
+  const track = document.getElementById("carouselTrack");
+  moveDirection = direction;
   isAnimating = true;
-  currentIndex += direction;
-  updateCarouselPosition(true);
+  if (direction < 0) {
+    track.prepend(track.lastElementChild);
+    updateCarouselPosition(false, getCardStep());
+    void track.offsetHeight;
+    requestAnimationFrame(() => updateCarouselPosition(true));
+  } else {
+    updateCarouselPosition(true, getCardStep());
+  }
 
   window.clearTimeout(transitionTimer);
   transitionTimer = window.setTimeout(finishCarouselMove, 550);
@@ -345,16 +347,10 @@ function finishCarouselMove() {
   window.clearTimeout(transitionTimer);
   transitionTimer = null;
 
-  const articleCount = getSortedArticles().length;
-  const cloneCount = Math.min(visibleCount, articleCount);
-
-  if (currentIndex >= cloneCount + articleCount) {
-    currentIndex -= articleCount;
-    updateCarouselPosition(false);
-  } else if (currentIndex < cloneCount) {
-    currentIndex += articleCount;
-    updateCarouselPosition(false);
-  }
+  const track = document.getElementById("carouselTrack");
+  if (moveDirection > 0) track.append(track.firstElementChild);
+  updateCarouselPosition(false);
+  void track.offsetHeight;
 
   isAnimating = false;
   scheduleAutoPlay();
@@ -385,7 +381,7 @@ function pauseAutoPlay() {
 function handleResize() {
   window.clearTimeout(transitionTimer);
   transitionTimer = null;
-  isAnimating = false;
+  if (isAnimating) finishCarouselMove();
 
   const nextVisibleCount = getVisibleCount();
 

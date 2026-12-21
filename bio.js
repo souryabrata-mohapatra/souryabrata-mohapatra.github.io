@@ -68,6 +68,10 @@ export function renderBio() {
                 ${profile.news.map((item, index) => `<p class="info-ticker-item${index === 0 ? " is-current" : ""}"${index === 0 ? "" : ' aria-hidden="true"'}><span>${escapeHtml(item)}</span></p>`).join("")}
               </div>
             </div>
+            <div class="info-ticker-controls" role="group" aria-label="News controls">
+              <button class="carousel-button info-ticker-button" type="button" data-news-direction="-1" aria-label="Show previous news item"><span class="news-chevron news-chevron-up" aria-hidden="true">&#8249;</span></button>
+              <button class="carousel-button info-ticker-button" type="button" data-news-direction="1" aria-label="Show next news item"><span class="news-chevron news-chevron-down" aria-hidden="true">&#8249;</span></button>
+            </div>
           </div>
         </section>
       </div>
@@ -112,6 +116,8 @@ function initializeNewsTicker(selector) {
   const itemHeight = items[0].offsetHeight;
   if (!itemHeight) return;
   let advanceTimer = null;
+  let isAnimating = false;
+  let direction = 1;
   let isPaused = false;
 
   const updateVisibleItems = () => {
@@ -123,27 +129,46 @@ function initializeNewsTicker(selector) {
 
   const scheduleAdvance = () => {
     window.clearTimeout(advanceTimer);
-    if (!isPaused) {
-      advanceTimer = window.setTimeout(advance, 3000);
+    if (!isPaused && !isAnimating) {
+      advanceTimer = window.setTimeout(() => moveTicker(1), 3000);
     }
   };
 
-  const advance = () => {
-    if (!isPaused) {
+  const finishMove = () => {
+    if (!isAnimating) return;
+    if (direction > 0) track.append(track.firstElementChild);
+    track.classList.add("is-resetting");
+    track.style.transform = "translateY(0)";
+    updateVisibleItems();
+    void track.offsetHeight;
+    track.classList.remove("is-resetting");
+    isAnimating = false;
+    scheduleAdvance();
+  };
+
+  const moveTicker = (step) => {
+    if (isAnimating) finishMove();
+    window.clearTimeout(advanceTimer);
+    if (step < 0) {
+      track.classList.add("is-resetting");
+      track.prepend(track.lastElementChild);
       track.style.transform = `translateY(-${itemHeight}px)`;
+      void track.offsetHeight;
+      track.classList.remove("is-resetting");
+    }
+    direction = step;
+    isAnimating = true;
+    track.style.transform = `translateY(-${itemHeight}px)`;
+    if (step < 0) {
+      requestAnimationFrame(() => {
+        track.style.transform = "translateY(0)";
+      });
     }
   };
 
   track.addEventListener("transitionend", (event) => {
     if (event.target !== track || event.propertyName !== "transform") return;
-
-    track.classList.add("is-resetting");
-    track.append(track.firstElementChild);
-    track.style.transform = "translateY(0)";
-    updateVisibleItems();
-    void track.offsetHeight;
-    track.classList.remove("is-resetting");
-    scheduleAdvance();
+    finishMove();
   });
 
   ticker.addEventListener("mouseenter", () => {
@@ -155,6 +180,12 @@ function initializeNewsTicker(selector) {
     scheduleAdvance();
   });
 
+  ticker.querySelectorAll("[data-news-direction]").forEach((button) => {
+    button.addEventListener("click", () => {
+      moveTicker(Number(button.dataset.newsDirection));
+    });
+  });
+
   scheduleAdvance();
 }
 
@@ -164,6 +195,8 @@ function initializeKeywordRotation() {
   const orbit = keywords[0].closest(".interest-orbit");
   let activeIndex = keywords.findIndex((keyword) => keyword.classList.contains("is-emphasized"));
   if (activeIndex < 0) activeIndex = 0;
+  let rotationTimer = null;
+  let isPaused = false;
 
   const renderSectors = () => {
     const sectorAngle = 360 / keywords.length;
@@ -188,7 +221,29 @@ function initializeKeywordRotation() {
   renderSectors();
 
   if (keywords.length < 2) return;
-  window.setInterval(() => {
-    updateEmphasis((activeIndex + 1) % keywords.length);
-  }, 2400);
+
+  const scheduleRotation = () => {
+    window.clearTimeout(rotationTimer);
+    if (isPaused) return;
+    rotationTimer = window.setTimeout(() => {
+      updateEmphasis((activeIndex + 1) % keywords.length);
+      scheduleRotation();
+    }, 2400);
+  };
+  const pauseRotation = () => {
+    isPaused = true;
+    window.clearTimeout(rotationTimer);
+  };
+  const resumeRotation = () => {
+    isPaused = false;
+    scheduleRotation();
+  };
+
+  orbit.addEventListener("mouseenter", pauseRotation);
+  orbit.addEventListener("mouseleave", resumeRotation);
+  orbit.addEventListener("focusin", pauseRotation);
+  orbit.addEventListener("focusout", (event) => {
+    if (!orbit.contains(event.relatedTarget)) resumeRotation();
+  });
+  scheduleRotation();
 }
