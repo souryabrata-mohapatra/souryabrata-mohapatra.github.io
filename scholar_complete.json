@@ -37,8 +37,8 @@
     "table": [
       {
         "citations": {
-          "all": 252,
-          "since_2021": 250
+          "all": 253,
+          "since_2021": 251
         }
       },
       {
@@ -143,7 +143,7 @@
       "authors": "S Mishra, D Sahoo, S Mohapatra",
       "publication": "Current Opinion in Environmental Sustainability 81, 101652, 2026",
       "cited_by": {
-        "value": 4,
+        "value": 5,
         "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12594977977188689208",
         "serpapi_link": "https://serpapi.com/search.json?cites=12594977977188689208&engine=google_scholar&hl=en",
         "cites_id": "12594977977188689208"
