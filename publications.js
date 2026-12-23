@@ -175,7 +175,8 @@ export const publicationOverrides = [
     authors: "Sarmistha Mishra and Dukhabandhu Sahoo",
     publication: "International Journal of Development Issues 24 (2): 237-263, 2024",
     media: [
-      { label: "[paper]", link: "https://doi.org/10.1108/IJDI-06-2024-0163" }
+      { label: "[paper]", link: "https://doi.org/10.1108/IJDI-06-2024-0163" },
+      {label: "[First India]", link: "https://firstindia.co.in/article-view/jaipur/22122026/70929"}
     ],
     abstract: "The study aims to explore the enablers and barriers to the adoption of circular economy (CE) practices in micro, small and medium enterprises (MSMEs) and examine how these factors differ between developed and developing countries. The research uses a systematic literature review (SLR) methodology to identify key enablers and barriers to CE adoption in MSMEs. The SLR process involved a detailed search and analysis of relevant academic articles from the Scopus and Web of Science databases, following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to ensure transparency. The study identifies 19 enablers and 16 barriers to CE adoption in MSMEs. Technological upgrades are the key factor helping MSMEs successfully implement CE practices, while financial constraints are the main challenge they face, according to studies from both developed and developing countries. This research contributes to the existing body of literature by not only identifying the primary factors that either support or impede the implementation of CE by MSMEs but also by classifying them according to developed and developing countries to provide policymakers and MSME stakeholders with valuable insights on enhancing the implementation of CE in both countries by taking into account the particular barriers and enablers faced by each group individually."
   },
