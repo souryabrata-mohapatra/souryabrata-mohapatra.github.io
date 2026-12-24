@@ -34,7 +34,7 @@ export const publicationOverrides = [
     publication: "Journal of Economics and Statistics 246 (4): 285-331, 2026",
     media: [
       { label: "[paper]", link: "https://doi.org/10.1515/jbnst-2024-0046" },
-      { label: "[dataset]", link: "https://doi.org/10.15456/jbnst.2025189.1922157782" },
+      { label: "[data]", link: "https://doi.org/10.15456/jbnst.2025189.1922157782" },
       { label: "[Hindustan Times]", link: "https://www.hindustantimes.com/opinion/the-long-road-ahead-to-meaningful-energy-transition-101723718567669.html" },
       { label: "[The Statesman]", link: "https://www.thestatesman.com/opinion/the-ev-challenge-that-india-must-overcome-1503353981.html" }
     ],
@@ -196,7 +196,7 @@ export const publicationOverrides = [
     publication: "International Journal of Water Resources Development 40 (3): 345-378, 2024",
     media: [
       { label: "[paper]", link: "https://doi.org/10.1080/07900627.2023.2244086" },
-      { label: "[dataset]", link: "https://doi.org/10.17632/ywp3y5j9vv.1" },
+      { label: "[data]", link: "https://doi.org/10.17632/ywp3y5j9vv.1" },
       { label: "[Telangana Today]", link: "https://telanganatoday.com/opinion-the-leakages-in-indias-water-security" },
       { label: "[Down to Earth]", link: "https://www.downtoearth.org.in/agriculture/understanding-climate-effect-on-crop-yield-and-associated-risks-to-water-security-in-india-is-crucial-93393" }
     ],
