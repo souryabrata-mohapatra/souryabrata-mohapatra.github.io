@@ -16,19 +16,14 @@
         "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Aclimate_change"
       },
       {
-        "title": "Agricultural Transformation",
-        "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:agricultural_transformation",
-        "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Aagricultural_transformation"
-      },
-      {
         "title": "Green Transition",
         "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:green_transition",
         "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Agreen_transition"
       },
       {
-        "title": "Just Migration",
-        "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:just_migration",
-        "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Ajust_migration"
+        "title": "Development",
+        "link": "https://scholar.google.com/citations?view_op=search_authors&hl=en&mauthors=label:development",
+        "serpapi_link": "https://serpapi.com/search.json?engine=google_scholar_profiles&hl=en&mauthors=label%3Adevelopment"
       }
     ],
     "thumbnail": "https://scholar.googleusercontent.com/citations?view_op=view_photo&user=TKbYqt0AAAAJ&citpid=17"
@@ -37,8 +32,8 @@
     "table": [
       {
         "citations": {
-          "all": 261,
-          "since_2021": 259
+          "all": 263,
+          "since_2021": 261
         }
       },
       {
@@ -69,7 +64,7 @@
       },
       {
         "year": 2026,
-        "citations": 159
+        "citations": 161
       }
     ]
   },
@@ -285,7 +280,7 @@
       "authors": "S Mishra, D Sahoo, S Mohapatra",
       "publication": "Circular Economy and Sustainability 5 (6), 4919-4944, 2025",
       "cited_by": {
-        "value": 34,
+        "value": 35,
         "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4317539887099863708",
         "serpapi_link": "https://serpapi.com/search.json?cites=4317539887099863708&engine=google_scholar&hl=en",
         "cites_id": "4317539887099863708"
