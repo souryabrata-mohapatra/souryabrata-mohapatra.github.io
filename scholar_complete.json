@@ -32,8 +32,8 @@
     "table": [
       {
         "citations": {
-          "all": 263,
-          "since_2021": 261
+          "all": 265,
+          "since_2021": 263
         }
       },
       {
@@ -64,7 +64,7 @@
       },
       {
         "year": 2026,
-        "citations": 161
+        "citations": 162
       }
     ]
   },
@@ -88,7 +88,7 @@
       "authors": "A Paul, MK Behera, D Sahoo, S Mohapatra",
       "publication": "Journal of the Asia Pacific Economy 31 (4), 2139-2174, 2026",
       "cited_by": {
-        "value": 3,
+        "value": 4,
         "link": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15363612285326798620",
         "serpapi_link": "https://serpapi.com/search.json?cites=15363612285326798620&engine=google_scholar&hl=en",
         "cites_id": "15363612285326798620"
